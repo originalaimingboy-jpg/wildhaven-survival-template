@@ -1,0 +1,108 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/world.gd" id="1_jhx03"]
+[ext_resource type="PackedScene" path="res://scenes/animal.tscn" id="2_o8fc1"]
+[ext_resource type="PackedScene" path="res://scenes/vehicle.tscn" id="3_xo05s"]
+[ext_resource type="PackedScene" path="res://scenes/structures/workbench.tscn" id="4_dss4m"]
+[ext_resource type="PackedScene" path="res://scenes/structures/campfire.tscn" id="5_7t5mc"]
+[ext_resource type="PackedScene" path="res://scenes/structures/cabin.tscn" id="6_lakw3"]
+[ext_resource type="PackedScene" path="res://scenes/props/starter_camp.tscn" id="7_pm21f"]
+[ext_resource type="Shader" path="res://shaders/water.gdshader" id="8_2lf6f"]
+[ext_resource type="Shader" path="res://shaders/clouds.gdshader" id="9_7iits"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="10_oo54l"]
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="11_kpybi"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="12_ctatt"]
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="13_xgqkh"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_munwf"]
+sky_curve = 0.09
+ground_curve = 0.06
+
+[sub_resource type="Sky" id="Sky_ts3gi"]
+sky_material = SubResource("ProceduralSkyMaterial_munwf")
+
+[sub_resource type="Environment" id="Environment_0nbtd"]
+background_mode = 2
+sky = SubResource("Sky_ts3gi")
+ambient_light_source = 2
+ambient_light_color = Color(0.52, 0.6, 0.78, 1)
+tonemap_mode = 2
+tonemap_exposure = 1.05
+ssao_enabled = true
+ssao_radius = 1.6
+ssao_intensity = 1.3
+glow_enabled = true
+glow_intensity = 0.55
+glow_bloom = 0.06
+glow_hdr_threshold = 1.1
+fog_enabled = true
+fog_sun_scatter = 0.25
+fog_density = 0.004
+adjustment_enabled = true
+adjustment_brightness = 1.02
+adjustment_contrast = 1.06
+adjustment_saturation = 1.12
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_37qwj"]
+render_priority = 0
+shader = ExtResource("8_2lf6f")
+shader_parameter/shallow_col = null
+shader_parameter/deep_col = null
+shader_parameter/daylight = null
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_navra"]
+size = Vector2(1400, 1400)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_luhhm"]
+render_priority = 0
+shader = ExtResource("9_7iits")
+shader_parameter/coverage = null
+shader_parameter/tint = null
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_fh13f"]
+size = Vector2(1600, 1600)
+
+[node name="World" type="Node3D" unique_id=1452883811]
+script = ExtResource("1_jhx03")
+animal_scene = ExtResource("2_o8fc1")
+vehicle_scene = ExtResource("3_xo05s")
+workbench_scene = ExtResource("4_dss4m")
+campfire_scene = ExtResource("5_7t5mc")
+cabin_scene = ExtResource("6_lakw3")
+starter_camp_scene = ExtResource("7_pm21f")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=916740289]
+environment = SubResource("Environment_0nbtd")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1061141850]
+transform = Transform3D(0.8253356, -0.44229966, 0.3509874, 0, 0.62161, 0.7833269, -0.5646425, -0.6465076, 0.51303685, 0, 0, 0)
+light_color = Color(1, 0.96, 0.88, 1)
+shadow_enabled = true
+directional_shadow_max_distance = 90.0
+
+[node name="Moon" type="DirectionalLight3D" parent="." unique_id=1092183372]
+light_color = Color(0.55, 0.68, 1, 1)
+light_energy = 0.0
+
+[node name="Water" type="MeshInstance3D" parent="." unique_id=265759562]
+material_override = SubResource("ShaderMaterial_37qwj")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_navra")
+
+[node name="Clouds" type="MeshInstance3D" parent="." unique_id=267749472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 165, 0)
+material_override = SubResource("ShaderMaterial_luhhm")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_fh13f")
+
+[node name="Chunks" type="Node3D" parent="." unique_id=457124627]
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1650569261 groups=["player"] instance=ExtResource("10_oo54l")]
+collision_layer = 2
+collision_mask = 9
+script = ExtResource("11_kpybi")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1651636529 groups=["hud"] instance=ExtResource("12_ctatt")]
+process_mode = 3
+layer = 10
+script = ExtResource("13_xgqkh")

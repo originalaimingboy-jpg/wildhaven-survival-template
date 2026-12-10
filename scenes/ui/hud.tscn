@@ -1,0 +1,596 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_8qguk"]
+[ext_resource type="Shader" path="res://shaders/vignette.gdshader" id="2_136eg"]
+[ext_resource type="PackedScene" path="res://scenes/ui/touch_controls.tscn" id="3_oj5la"]
+[ext_resource type="Script" path="res://scripts/ui/touch_controls.gd" id="4_gss2c"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h022r"]
+shader = ExtResource("2_136eg")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4jqwt"]
+bg_color = Color(0.04, 0.05, 0.07, 0.72)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.12)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kicr4"]
+bg_color = Color(0.8, 0.2, 0.2, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.18)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mj13f"]
+bg_color = Color(0.04, 0.05, 0.07, 0.72)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.12)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0h1do"]
+bg_color = Color(0.85, 0.6, 0.2, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.18)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4d46k"]
+bg_color = Color(0.04, 0.05, 0.07, 0.72)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.12)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_erw67"]
+bg_color = Color(0.25, 0.55, 0.9, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.18)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gonto"]
+bg_color = Color(0.04, 0.05, 0.07, 0.72)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.12)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cwdlq"]
+bg_color = Color(0.3, 0.8, 0.4, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.18)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o6xly"]
+content_margin_left = 18.0
+content_margin_top = 14.0
+content_margin_right = 18.0
+content_margin_bottom = 16.0
+bg_color = Color(0.055, 0.065, 0.085, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.75, 0.78, 0.82, 0.28)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_size = 18
+
+[node name="HUD" type="CanvasLayer" unique_id=1651636529 groups=["hud"]]
+process_mode = 3
+layer = 10
+script = ExtResource("1_8qguk")
+
+[node name="Root" type="Control" parent="." unique_id=1482083004]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Vignette" type="ColorRect" parent="Root" unique_id=388333690]
+material = SubResource("ShaderMaterial_h022r")
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="DamageFlash" type="ColorRect" parent="Root" unique_id=436530887]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.8, 0, 0, 0)
+
+[node name="Crosshair" type="Label" parent="Root" unique_id=1203833970]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.92, 0.94, 0.96, 0.95)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.75)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Stats" type="VBoxContainer" parent="Root" unique_id=946546600]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 290.0
+offset_bottom = 110.0
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="HealthRow" type="HBoxContainer" parent="Root/Stats" unique_id=396843511]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="Root/Stats/HealthRow" unique_id=1679885552]
+custom_minimum_size = Vector2(76, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.92, 0.94, 0.96, 0.95)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.75)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "Health"
+
+[node name="HealthBar" type="ProgressBar" parent="Root/Stats/HealthRow" unique_id=1947064298]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 18)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_4jqwt")
+theme_override_styles/fill = SubResource("StyleBoxFlat_kicr4")
+value = 100.0
+show_percentage = false
+
+[node name="HungerRow" type="HBoxContainer" parent="Root/Stats" unique_id=1295878627]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="Root/Stats/HungerRow" unique_id=528611297]
+custom_minimum_size = Vector2(76, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.92, 0.94, 0.96, 0.95)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.75)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "Hunger"
+
+[node name="HungerBar" type="ProgressBar" parent="Root/Stats/HungerRow" unique_id=1339537676]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 18)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_mj13f")
+theme_override_styles/fill = SubResource("StyleBoxFlat_0h1do")
+value = 100.0
+show_percentage = false
+
+[node name="ThirstRow" type="HBoxContainer" parent="Root/Stats" unique_id=2028620549]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="Root/Stats/ThirstRow" unique_id=627619829]
+custom_minimum_size = Vector2(76, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.92, 0.94, 0.96, 0.95)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.75)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "Thirst"
+
+[node name="ThirstBar" type="ProgressBar" parent="Root/Stats/ThirstRow" unique_id=1364353528]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 18)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_4d46k")
+theme_override_styles/fill = SubResource("StyleBoxFlat_erw67")
+value = 100.0
+show_percentage = false
+
+[node name="StaminaRow" type="HBoxContainer" parent="Root/Stats" unique_id=1808812062]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="Root/Stats/StaminaRow" unique_id=402444609]
+custom_minimum_size = Vector2(76, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.92, 0.94, 0.96, 0.95)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.75)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "Stamina"
+
+[node name="StaminaBar" type="ProgressBar" parent="Root/Stats/StaminaRow" unique_id=614399720]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 18)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_gonto")
+theme_override_styles/fill = SubResource("StyleBoxFlat_cwdlq")
+value = 100.0
+show_percentage = false
+
+[node name="InfoLabel" type="Label" parent="Root" unique_id=1309074907]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -360.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 130.0
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.92, 0.94, 0.96, 0.95)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.75)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "Year 0"
+horizontal_alignment = 2
+
+[node name="TargetLabel" type="Label" parent="Root" unique_id=1887094182]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = 30.0
+offset_right = 200.0
+offset_bottom = 60.0
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.92, 0.94, 0.96, 0.95)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.75)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="Root" unique_id=1691098053]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -360.0
+offset_right = 620.0
+offset_bottom = -260.0
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.92, 0.94, 0.96, 0.95)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.75)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+vertical_alignment = 2
+
+[node name="VehicleLabel" type="Label" parent="Root" unique_id=368696518]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_top = -90.0
+offset_right = 260.0
+offset_bottom = -60.0
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.92, 0.94, 0.96, 0.95)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.75)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 1
+
+[node name="SaveLabel" type="Label" parent="Root" unique_id=706092066]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -360.0
+offset_top = 136.0
+offset_right = -16.0
+offset_bottom = 162.0
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.92, 0.94, 0.96, 0.95)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.75)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "Game saved"
+horizontal_alignment = 2
+
+[node name="KeyHint" type="Label" parent="Root" unique_id=1511439113]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.55)
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -400.0
+offset_top = -30.0
+offset_right = 400.0
+offset_bottom = -8.0
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.92, 0.94, 0.96, 0.95)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.75)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "TAB bag   C craft   M map   J journal   V camera   ESC pause   F5 quick save"
+horizontal_alignment = 1
+
+[node name="TouchControls" type="Control" parent="Root" unique_id=919674949 instance=ExtResource("3_oj5la")]
+unique_name_in_owner = true
+process_mode = 3
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("4_gss2c")
+
+[node name="Panel" type="PanelContainer" parent="Root" unique_id=111679252]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -250.0
+offset_right = 320.0
+offset_bottom = 270.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_o6xly")
+
+[node name="Layout" type="VBoxContainer" parent="Root/Panel" unique_id=1513493975]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="Root/Panel/Layout" unique_id=1715994582]
+layout_mode = 2
+
+[node name="PanelTitle" type="Label" parent="Root/Panel/Layout/Header" unique_id=2078861414]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.95, 0.86, 0.62, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.75)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "Paused"
+
+[node name="CloseButton" type="Button" parent="Root/Panel/Layout/Header" unique_id=708662115]
+custom_minimum_size = Vector2(130, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "X  Close"
+
+[node name="Line" type="HSeparator" parent="Root/Panel/Layout" unique_id=1439057754]
+layout_mode = 2
+
+[node name="Pages" type="MarginContainer" parent="Root/Panel/Layout" unique_id=327264246]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PausePage" type="VBoxContainer" parent="Root/Panel/Layout/Pages" unique_id=571177943]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ResumeButton" type="Button" parent="Root/Panel/Layout/Pages/PausePage" unique_id=389416396]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Resume"
+
+[node name="SaveButton" type="Button" parent="Root/Panel/Layout/Pages/PausePage" unique_id=722405035]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Save Game"
+
+[node name="PauseTouchToggle" type="CheckButton" parent="Root/Panel/Layout/Pages/PausePage" unique_id=321953060]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Touch controls"
+
+[node name="QuitButton" type="Button" parent="Root/Panel/Layout/Pages/PausePage" unique_id=1409410562]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Save and Quit to Main Menu"
+
+[node name="InventoryPage" type="VBoxContainer" parent="Root/Panel/Layout/Pages" unique_id=1479841279]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Hint" type="Label" parent="Root/Panel/Layout/Pages/InventoryPage" unique_id=732636822]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.92, 0.94, 0.96, 0.95)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.75)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "Tap an item to use, equip or place it."
+
+[node name="InventoryListScroll" type="ScrollContainer" parent="Root/Panel/Layout/Pages/InventoryPage" unique_id=585814214]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="InventoryList" type="VBoxContainer" parent="Root/Panel/Layout/Pages/InventoryPage/InventoryListScroll" unique_id=1249946231]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RepairButton" type="Button" parent="Root/Panel/Layout/Pages/InventoryPage" unique_id=1629230844]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Repair equipped tool (2 fibre + 1 wood)"
+
+[node name="CraftingPage" type="VBoxContainer" parent="Root/Panel/Layout/Pages" unique_id=684245509]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="StationsLabel" type="Label" parent="Root/Panel/Layout/Pages/CraftingPage" unique_id=1641447407]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.92, 0.94, 0.96, 0.95)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.75)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "Nearby stations: none"
+
+[node name="RecipeListScroll" type="ScrollContainer" parent="Root/Panel/Layout/Pages/CraftingPage" unique_id=1736629152]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="RecipeList" type="VBoxContainer" parent="Root/Panel/Layout/Pages/CraftingPage/RecipeListScroll" unique_id=1852326600]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MapPage" type="VBoxContainer" parent="Root/Panel/Layout/Pages" unique_id=1519554032]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Hint" type="Label" parent="Root/Panel/Layout/Pages/MapPage" unique_id=2022811117]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.92, 0.94, 0.96, 0.95)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.75)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "North is up. Blue is water, the white dot is you."
+
+[node name="MapImage" type="TextureRect" parent="Root/Panel/Layout/Pages/MapPage" unique_id=754678616]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(330, 330)
+layout_mode = 2
+size_flags_vertical = 3
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ZoomRow" type="HBoxContainer" parent="Root/Panel/Layout/Pages/MapPage" unique_id=749133385]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="ZoomOut" type="Button" parent="Root/Panel/Layout/Pages/MapPage/ZoomRow" unique_id=247578767]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "  Zoom Out  -  "
+
+[node name="ZoomIn" type="Button" parent="Root/Panel/Layout/Pages/MapPage/ZoomRow" unique_id=1306103895]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "  Zoom In  +  "
+
+[node name="JournalPage" type="VBoxContainer" parent="Root/Panel/Layout/Pages" unique_id=421250571]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="JournalInfo" type="Label" parent="Root/Panel/Layout/Pages/JournalPage" unique_id=967125873]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.92, 0.94, 0.96, 0.95)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.75)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+
+[node name="JournalListScroll" type="ScrollContainer" parent="Root/Panel/Layout/Pages/JournalPage" unique_id=342931896]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="JournalList" type="VBoxContainer" parent="Root/Panel/Layout/Pages/JournalPage/JournalListScroll" unique_id=1120506353]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[connection signal="pressed" from="Root/Panel/Layout/Header/CloseButton" to="." method="_on_close_pressed"]
+[connection signal="pressed" from="Root/Panel/Layout/Pages/PausePage/ResumeButton" to="." method="_on_close_pressed"]
+[connection signal="pressed" from="Root/Panel/Layout/Pages/PausePage/SaveButton" to="." method="_on_save_pressed"]
+[connection signal="toggled" from="Root/Panel/Layout/Pages/PausePage/PauseTouchToggle" to="." method="_on_touch_toggled"]
+[connection signal="pressed" from="Root/Panel/Layout/Pages/PausePage/QuitButton" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="Root/Panel/Layout/Pages/InventoryPage/RepairButton" to="." method="_on_repair_pressed"]
+[connection signal="pressed" from="Root/Panel/Layout/Pages/MapPage/ZoomRow/ZoomOut" to="." method="_on_zoom_out_pressed"]
+[connection signal="pressed" from="Root/Panel/Layout/Pages/MapPage/ZoomRow/ZoomIn" to="." method="_on_zoom_in_pressed"]

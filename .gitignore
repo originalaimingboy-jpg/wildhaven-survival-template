@@ -1,0 +1,8 @@
+.godot/
+.import/
+export_presets.cfg
+*.translation
+android/
+mono_crash.*.json
+.DS_Store
+Thumbs.db

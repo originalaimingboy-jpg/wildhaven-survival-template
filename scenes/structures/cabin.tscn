@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/buildings/house_type04.glb" id="1_5yp8o"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sqnli"]
+size = Vector3(7, 5, 7)
+
+[node name="Cabin" type="StaticBody3D" unique_id=389353706 groups=["station_cabin"]]
+metadata/kind = "station_cabin"
+metadata/type = "cabin"
+
+[node name="House" type="Node3D" parent="." unique_id=1108034034 instance=ExtResource("1_5yp8o")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=810884986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("BoxShape3D_sqnli")

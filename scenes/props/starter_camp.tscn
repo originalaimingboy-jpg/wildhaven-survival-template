@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8eeus"]
+albedo_color = Color(0.3, 0.2, 0.12, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="BoxMesh_rax0h"]
+size = Vector3(0.62, 0.52, 0.62)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_itl67"]
+top_radius = 0.16
+bottom_radius = 0.16
+height = 1.1
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_q1117"]
+top_radius = 0.16
+bottom_radius = 0.16
+height = 1.1
+radial_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qthrd"]
+albedo_color = Color(0.34, 0.3, 0.22, 1)
+roughness = 0.98
+
+[sub_resource type="BoxMesh" id="BoxMesh_80s5r"]
+size = Vector3(0.4, 0.46, 0.24)
+
+[node name="StarterCamp" type="Node3D" unique_id=1449731735]
+
+[node name="Crate" type="MeshInstance3D" parent="." unique_id=972039950]
+transform = Transform3D(0.921061, 0, 0.38941833, 0, 1, 0, -0.38941833, 0, 0.921061, 1.5, 0, -2.6)
+material_override = SubResource("StandardMaterial3D_8eeus")
+mesh = SubResource("BoxMesh_rax0h")
+metadata/ground_offset = 0.26
+
+[node name="Log1" type="MeshInstance3D" parent="." unique_id=819645640]
+transform = Transform3D(0.9393727, -0.3428978, 0, -1.4988538e-08, -4.1061284e-08, -1, 0.3428978, 0.9393727, -4.371139e-08, -1.1, 0, -3.1)
+material_override = SubResource("StandardMaterial3D_8eeus")
+mesh = SubResource("CylinderMesh_itl67")
+metadata/ground_offset = 0.17
+
+[node name="Log2" type="MeshInstance3D" parent="." unique_id=298895007]
+transform = Transform3D(0.65998316, -0.7512804, 0, -3.283951e-08, -2.884878e-08, -1, 0.7512804, 0.65998316, -4.371139e-08, -1.52, 0, -3.1)
+material_override = SubResource("StandardMaterial3D_8eeus")
+mesh = SubResource("CylinderMesh_q1117")
+metadata/ground_offset = 0.17
+
+[node name="Backpack" type="MeshInstance3D" parent="." unique_id=2131537267]
+transform = Transform3D(0.8708566, -0.13830027, 0.4716798, 0.058995206, 0.9820733, 0.17902958, -0.48798397, -0.12808225, 0.86340404, -2, 0, -0.4)
+material_override = SubResource("StandardMaterial3D_qthrd")
+mesh = SubResource("BoxMesh_80s5r")
+metadata/ground_offset = 0.23

@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/animals/animal.gd" id="1_8dtbx"]
+[ext_resource type="ArrayMesh" path="res://assets/animals/Horse.obj" id="2_236rq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3v7ex"]
+resource_local_to_scene = true
+size = Vector3(0.9, 1.1, 1.6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3c5tq"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.55, 0.38, 0.22, 0.22)
+
+[node name="Animal" type="CharacterBody3D" unique_id=402832455 groups=["animal"]]
+collision_layer = 4
+script = ExtResource("1_8dtbx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1904065167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+shape = SubResource("BoxShape3D_3v7ex")
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=1131706363]
+material_overlay = SubResource("StandardMaterial3D_3c5tq")
+mesh = ExtResource("2_236rq")

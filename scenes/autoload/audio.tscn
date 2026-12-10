@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/autoload/audio.gd" id="1_ls1n2"]
+[ext_resource type="AudioStream" path="res://assets/audio/wind_loop.wav" id="2_y831i"]
+[ext_resource type="AudioStream" path="res://assets/audio/birds_loop.wav" id="3_hioww"]
+[ext_resource type="AudioStream" path="res://assets/audio/night_loop.wav" id="4_kjo8q"]
+[ext_resource type="AudioStream" path="res://assets/audio/ocean_loop.wav" id="5_34l57"]
+[ext_resource type="AudioStream" path="res://assets/audio/rain_loop.wav" id="6_xhy52"]
+[ext_resource type="AudioStream" path="res://assets/audio/fire_loop.wav" id="7_gwso5"]
+
+[node name="Audio" type="Node" unique_id=963441054]
+process_mode = 3
+script = ExtResource("1_ls1n2")
+
+[node name="Beds" type="Node" parent="." unique_id=801744129]
+
+[node name="wind_loop" type="AudioStreamPlayer" parent="Beds" unique_id=1901097616]
+stream = ExtResource("2_y831i")
+volume_db = -80.0
+autoplay = true
+
+[node name="birds_loop" type="AudioStreamPlayer" parent="Beds" unique_id=1325290854]
+stream = ExtResource("3_hioww")
+volume_db = -80.0
+autoplay = true
+
+[node name="night_loop" type="AudioStreamPlayer" parent="Beds" unique_id=1378136553]
+stream = ExtResource("4_kjo8q")
+volume_db = -80.0
+autoplay = true
+
+[node name="ocean_loop" type="AudioStreamPlayer" parent="Beds" unique_id=830458331]
+stream = ExtResource("5_34l57")
+volume_db = -80.0
+autoplay = true
+
+[node name="rain_loop" type="AudioStreamPlayer" parent="Beds" unique_id=1617074660]
+stream = ExtResource("6_xhy52")
+volume_db = -80.0
+autoplay = true
+
+[node name="fire_loop" type="AudioStreamPlayer" parent="Beds" unique_id=1911519968]
+stream = ExtResource("7_gwso5")
+volume_db = -80.0
+autoplay = true
+
+[node name="Pool" type="Node" parent="." unique_id=111488971]
+
+[node name="Voice1" type="AudioStreamPlayer" parent="Pool" unique_id=1224286975]
+
+[node name="Voice2" type="AudioStreamPlayer" parent="Pool" unique_id=819438695]
+
+[node name="Voice3" type="AudioStreamPlayer" parent="Pool" unique_id=1736255292]
+
+[node name="Voice4" type="AudioStreamPlayer" parent="Pool" unique_id=213484668]
+
+[node name="Voice5" type="AudioStreamPlayer" parent="Pool" unique_id=1667545509]
+
+[node name="Voice6" type="AudioStreamPlayer" parent="Pool" unique_id=1042026409]
+
+[node name="Voice7" type="AudioStreamPlayer" parent="Pool" unique_id=398127266]
+
+[node name="Voice8" type="AudioStreamPlayer" parent="Pool" unique_id=42803785]
+
+[node name="Voice9" type="AudioStreamPlayer" parent="Pool" unique_id=1701047842]
+
+[node name="Voice10" type="AudioStreamPlayer" parent="Pool" unique_id=1782192084]
+
+[node name="Voice11" type="AudioStreamPlayer" parent="Pool" unique_id=1919703471]
+
+[node name="Voice12" type="AudioStreamPlayer" parent="Pool" unique_id=1758758776]

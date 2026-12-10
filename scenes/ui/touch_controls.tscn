@@ -1,0 +1,362 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/touch_controls.gd" id="1_8dnwg"]
+[ext_resource type="Script" path="res://scripts/ui/touch_button.gd" id="2_l8g55"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nk8ty"]
+bg_color = Color(1, 1, 1, 0.08)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.45)
+corner_radius_top_left = 200
+corner_radius_top_right = 200
+corner_radius_bottom_right = 200
+corner_radius_bottom_left = 200
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sayjt"]
+bg_color = Color(1, 1, 1, 0.38)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.65)
+corner_radius_top_left = 200
+corner_radius_top_right = 200
+corner_radius_bottom_right = 200
+corner_radius_bottom_left = 200
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vs7rr"]
+bg_color = Color(1, 1, 1, 0.2)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.55)
+corner_radius_top_left = 200
+corner_radius_top_right = 200
+corner_radius_bottom_right = 200
+corner_radius_bottom_left = 200
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0l8t7"]
+bg_color = Color(0.05, 0.06, 0.08, 0.55)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.45)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[node name="TouchControls" type="Control" unique_id=919674949]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("1_8dnwg")
+
+[node name="Gameplay" type="Control" parent="." unique_id=1427894512]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Joystick" type="Control" parent="Gameplay" unique_id=1924205906]
+anchors_preset = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = -244.0
+offset_right = 244.0
+offset_bottom = -28.0
+mouse_filter = 2
+
+[node name="Base" type="Panel" parent="Gameplay/Joystick" unique_id=458802271]
+layout_mode = 0
+offset_right = 216.0
+offset_bottom = 216.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_nk8ty")
+
+[node name="Knob" type="Panel" parent="Gameplay/Joystick" unique_id=85676327]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 64.0
+offset_right = 152.0
+offset_bottom = 152.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sayjt")
+
+[node name="ActionButtons" type="Control" parent="Gameplay" unique_id=853398687]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Hit" type="Panel" parent="Gameplay/ActionButtons" unique_id=1995532461 groups=["touch_button"]]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -145.0
+offset_top = -145.0
+offset_right = -21.0
+offset_bottom = -21.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vs7rr")
+script = ExtResource("2_l8g55")
+action = "attack"
+
+[node name="Label" type="Label" parent="Gameplay/ActionButtons/Hit" unique_id=197412643]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 0.95)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+text = "HIT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Jump" type="Panel" parent="Gameplay/ActionButtons" unique_id=179042802 groups=["touch_button"]]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -244.0
+offset_top = -130.0
+offset_right = -140.0
+offset_bottom = -26.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vs7rr")
+script = ExtResource("2_l8g55")
+action = "jump"
+
+[node name="Label" type="Label" parent="Gameplay/ActionButtons/Jump" unique_id=1505523016]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 1, 1, 0.95)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+text = "JUMP"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Use" type="Panel" parent="Gameplay/ActionButtons" unique_id=1559482507 groups=["touch_button"]]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -135.0
+offset_top = -249.0
+offset_right = -31.0
+offset_bottom = -145.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vs7rr")
+script = ExtResource("2_l8g55")
+action = "interact"
+
+[node name="Label" type="Label" parent="Gameplay/ActionButtons/Use" unique_id=527518877]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 1, 1, 0.95)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+text = "USE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Run" type="Panel" parent="Gameplay/ActionButtons" unique_id=1194707460 groups=["touch_button"]]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -232.0
+offset_top = -232.0
+offset_right = -142.0
+offset_bottom = -142.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vs7rr")
+script = ExtResource("2_l8g55")
+action = "sprint"
+
+[node name="Label" type="Label" parent="Gameplay/ActionButtons/Run" unique_id=288460232]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 1, 1, 0.95)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+text = "RUN"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Block" type="Panel" parent="Gameplay/ActionButtons" unique_id=539766756 groups=["touch_button"]]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -330.0
+offset_top = -120.0
+offset_right = -246.0
+offset_bottom = -36.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vs7rr")
+script = ExtResource("2_l8g55")
+action = "block"
+
+[node name="Label" type="Label" parent="Gameplay/ActionButtons/Block" unique_id=1179866417]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 1, 1, 0.95)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+text = "BLOCK"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Cam" type="Panel" parent="Gameplay/ActionButtons" unique_id=98019511 groups=["touch_button"]]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -322.0
+offset_top = -222.0
+offset_right = -246.0
+offset_bottom = -146.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vs7rr")
+script = ExtResource("2_l8g55")
+action = "toggle_view"
+
+[node name="Label" type="Label" parent="Gameplay/ActionButtons/Cam" unique_id=1892583113]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 1, 1, 0.95)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+text = "CAM"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuButtons" type="HBoxContainer" parent="." unique_id=1412293929]
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -260.0
+offset_top = 12.0
+offset_right = 260.0
+offset_bottom = 58.0
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Map" type="Panel" parent="MenuButtons" unique_id=1954329266 groups=["touch_button"]]
+custom_minimum_size = Vector2(92, 46)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0l8t7")
+script = ExtResource("2_l8g55")
+action = "map"
+
+[node name="Label" type="Label" parent="MenuButtons/Map" unique_id=1461885013]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 1, 1, 0.95)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+text = "MAP"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Craft" type="Panel" parent="MenuButtons" unique_id=65348934 groups=["touch_button"]]
+custom_minimum_size = Vector2(92, 46)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0l8t7")
+script = ExtResource("2_l8g55")
+action = "crafting"
+
+[node name="Label" type="Label" parent="MenuButtons/Craft" unique_id=78792563]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 1, 1, 0.95)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+text = "CRAFT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Bag" type="Panel" parent="MenuButtons" unique_id=1039734476 groups=["touch_button"]]
+custom_minimum_size = Vector2(92, 46)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0l8t7")
+script = ExtResource("2_l8g55")
+action = "inventory"
+
+[node name="Label" type="Label" parent="MenuButtons/Bag" unique_id=1899894476]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 1, 1, 0.95)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+text = "BAG"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Journal" type="Panel" parent="MenuButtons" unique_id=1112709907 groups=["touch_button"]]
+custom_minimum_size = Vector2(92, 46)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0l8t7")
+script = ExtResource("2_l8g55")
+action = "journal"
+
+[node name="Label" type="Label" parent="MenuButtons/Journal" unique_id=1260278216]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 1, 1, 0.95)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+text = "JOURNAL"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Pause" type="Panel" parent="MenuButtons" unique_id=171226963 groups=["touch_button"]]
+custom_minimum_size = Vector2(92, 46)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0l8t7")
+script = ExtResource("2_l8g55")
+action = "pause"
+
+[node name="Label" type="Label" parent="MenuButtons/Pause" unique_id=976469237]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 1, 1, 0.95)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+text = "II"
+horizontal_alignment = 1
+vertical_alignment = 1

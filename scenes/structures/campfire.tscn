@@ -1,0 +1,182 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s134w"]
+albedo_color = Color(0.35, 0.35, 0.35, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dm27d"]
+size = Vector3(0.3, 0.25, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dfbiu"]
+size = Vector3(0.3, 0.25, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mqvpv"]
+size = Vector3(0.3, 0.25, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yfh2o"]
+size = Vector3(0.3, 0.25, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_w1ej1"]
+size = Vector3(0.3, 0.25, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8l8rv"]
+size = Vector3(0.3, 0.25, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_go6vi"]
+size = Vector3(0.3, 0.25, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_y5qjx"]
+size = Vector3(0.3, 0.25, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8xuyo"]
+size = Vector3(0.3, 0.25, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rxwyj"]
+size = Vector3(0.3, 0.25, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mlqa6"]
+size = Vector3(0.3, 0.25, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hukbm"]
+size = Vector3(0.3, 0.25, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n8g51"]
+shading_mode = 0
+albedo_color = Color(1, 0.42, 0.08, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ur5ni"]
+top_radius = 0.0
+bottom_radius = 0.32
+height = 0.8
+radial_segments = 6
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lhsin"]
+shading_mode = 0
+albedo_color = Color(1, 0.68, 0.18, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ncmca"]
+top_radius = 0.0
+bottom_radius = 0.21
+height = 0.58
+radial_segments = 6
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hwbmc"]
+shading_mode = 0
+albedo_color = Color(1, 0.93, 0.62, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_r1tfy"]
+top_radius = 0.0
+bottom_radius = 0.115
+height = 0.34
+radial_segments = 6
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kd7sb"]
+shading_mode = 0
+albedo_color = Color(1, 0.62, 0.18, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_b0up3"]
+material = SubResource("StandardMaterial3D_kd7sb")
+size = Vector3(0.055, 0.055, 0.055)
+
+[node name="Campfire" type="StaticBody3D" unique_id=1383807446 groups=["station_campfire"]]
+metadata/kind = "station_campfire"
+metadata/type = "campfire"
+
+[node name="Stone1" type="MeshInstance3D" parent="." unique_id=496367662]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.12, 0)
+material_override = SubResource("StandardMaterial3D_s134w")
+mesh = SubResource("BoxMesh_dm27d")
+
+[node name="Stone1Collision" type="CollisionShape3D" parent="." unique_id=470417731]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.12, 0)
+shape = SubResource("BoxShape3D_dfbiu")
+
+[node name="Stone2" type="MeshInstance3D" parent="." unique_id=1721045485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.12, 0.4330127)
+material_override = SubResource("StandardMaterial3D_s134w")
+mesh = SubResource("BoxMesh_mqvpv")
+
+[node name="Stone2Collision" type="CollisionShape3D" parent="." unique_id=1887332942]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.12, 0.4330127)
+shape = SubResource("BoxShape3D_yfh2o")
+
+[node name="Stone3" type="MeshInstance3D" parent="." unique_id=1759839550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.12, 0.4330127)
+material_override = SubResource("StandardMaterial3D_s134w")
+mesh = SubResource("BoxMesh_w1ej1")
+
+[node name="Stone3Collision" type="CollisionShape3D" parent="." unique_id=2012758460]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.12, 0.4330127)
+shape = SubResource("BoxShape3D_8l8rv")
+
+[node name="Stone4" type="MeshInstance3D" parent="." unique_id=616454669]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.12, 6.123234e-17)
+material_override = SubResource("StandardMaterial3D_s134w")
+mesh = SubResource("BoxMesh_go6vi")
+
+[node name="Stone4Collision" type="CollisionShape3D" parent="." unique_id=897047516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.12, 6.123234e-17)
+shape = SubResource("BoxShape3D_y5qjx")
+
+[node name="Stone5" type="MeshInstance3D" parent="." unique_id=1111803330]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.12, -0.4330127)
+material_override = SubResource("StandardMaterial3D_s134w")
+mesh = SubResource("BoxMesh_8xuyo")
+
+[node name="Stone5Collision" type="CollisionShape3D" parent="." unique_id=504327944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.12, -0.4330127)
+shape = SubResource("BoxShape3D_rxwyj")
+
+[node name="Stone6" type="MeshInstance3D" parent="." unique_id=1115138335]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.12, -0.4330127)
+material_override = SubResource("StandardMaterial3D_s134w")
+mesh = SubResource("BoxMesh_mlqa6")
+
+[node name="Stone6Collision" type="CollisionShape3D" parent="." unique_id=916875135]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.12, -0.4330127)
+shape = SubResource("BoxShape3D_hukbm")
+
+[node name="FireLight" type="OmniLight3D" parent="." unique_id=775138761]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+light_color = Color(1, 0.6, 0.25, 1)
+light_energy = 2.0
+omni_range = 12.0
+
+[node name="Flame" type="Node3D" parent="." unique_id=515777889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+
+[node name="Outer" type="MeshInstance3D" parent="Flame" unique_id=1411053776]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+material_override = SubResource("StandardMaterial3D_n8g51")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_ur5ni")
+
+[node name="Middle" type="MeshInstance3D" parent="Flame" unique_id=162116508]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.29, 0)
+material_override = SubResource("StandardMaterial3D_lhsin")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_ncmca")
+
+[node name="Core" type="MeshInstance3D" parent="Flame" unique_id=1086730133]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0)
+material_override = SubResource("StandardMaterial3D_hwbmc")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_r1tfy")
+
+[node name="Embers" type="CPUParticles3D" parent="." unique_id=125707844]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+cast_shadow = 0
+amount = 20
+lifetime = 1.3
+mesh = SubResource("BoxMesh_b0up3")
+emission_shape = 1
+emission_sphere_radius = 0.22
+direction = Vector3(0, 1, 0)
+spread = 16.0
+gravity = Vector3(0, 0.5, 0)
+initial_velocity_min = 0.8
+initial_velocity_max = 2.2
+scale_amount_min = 0.5
+scale_amount_max = 1.1

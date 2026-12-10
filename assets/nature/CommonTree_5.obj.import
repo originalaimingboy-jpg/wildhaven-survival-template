@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://gw4lmicgjnft"
+path="res://.godot/imported/CommonTree_5.obj-000e6110ba186b604a31368ddce15d83.mesh"
+
+[deps]
+
+files=["res://.godot/imported/CommonTree_5.obj-000e6110ba186b604a31368ddce15d83.mesh"]
+
+source_file="res://assets/nature/CommonTree_5.obj"
+dest_files=["res://.godot/imported/CommonTree_5.obj-000e6110ba186b604a31368ddce15d83.mesh", "res://.godot/imported/CommonTree_5.obj-000e6110ba186b604a31368ddce15d83.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
